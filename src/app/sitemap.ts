@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { collections } from "@/data/collections";
 import { reviews } from "@/data/reviews";
 import { SITE_URL } from "@/lib/site";
+import { activeCpsOffers } from "@/data/activeCpsOffers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/offer/moroccanoil",
     "/offer/davids-bridal",
     "/offer/sheetmusicplus",
+    ...activeCpsOffers.map((offer) => "/offer/" + offer.slug),
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: new Date(),
