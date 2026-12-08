@@ -20,6 +20,7 @@ type ProductPopupBannerConfig = {
 };
 
 export type ProductConversionPopupConfig = {
+  locale?: string;
   productId: string;
   productName: string;
   rating: string;
@@ -140,7 +141,7 @@ export default function ProductConversionPopup({
   return (
     <>
       <Dialog open={isExitOpen} onOpenChange={handleExitOpenChange}>
-        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-xl">
+        <DialogContent lang={config.locale} className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-xl [&>[data-slot=dialog-close]]:text-white">
           <div className="bg-[#070a18] px-6 py-7 text-white sm:px-8">
             <DialogHeader className="gap-4 text-left">
               <div className="flex flex-wrap items-center gap-3">
@@ -193,7 +194,7 @@ export default function ProductConversionPopup({
       </Dialog>
 
       {isBannerVisible && (
-        <div className="fixed inset-x-0 bottom-6 z-40 hidden px-6 lg:block">
+        <div lang={config.locale} className="fixed inset-x-0 bottom-6 z-40 hidden px-6 lg:block">
           <div className="mx-auto flex max-w-5xl items-center gap-5 rounded-full border bg-background/95 px-5 py-4 shadow-2xl backdrop-blur">
             <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Sparkles />

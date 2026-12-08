@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/offer/moroccanoil",
     "/offer/davids-bridal",
     "/offer/sheetmusicplus",
+    "/review/le-creuset-de",
     ...activeCpsOffers.map((offer) => "/offer/" + offer.slug),
   ].map((route) => ({
     url: `${SITE_URL}${route}`,

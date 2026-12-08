@@ -33,14 +33,15 @@ import ProductConversionPopup, {
   type ProductConversionPopupConfig,
 } from "@/components/ProductConversionPopup";
 import { withBasePath } from "@/lib/site";
+import { leCreusetMarkets } from "@/data/leCreusetMarkets";
 
-const affiliateLink =
-  "https://www.linkhaitao.com/index.php?mod=lhdeal&track=0ff1BxKKZRQd_aBBd1sinqcY5oUlDSj56nRPFKyp0I_aTXU8LQAy5EWutW4EiJdGJdlkbGGUQN5ZMn7WzpqqIxRjx4z335ArdnfWjcpA_c_c&new=http%3A%2F%2Fwww.lecreuset.com";
+const affiliateLink = leCreusetMarkets.ca.affiliateLink;
 
 const popupConfig: ProductConversionPopupConfig = {
-  productId: "le-creuset",
-  productName: "Le Creuset",
-  rating: "4.7/5 cookware verdict",
+  locale: "en-CA",
+  productId: "le-creuset-ca",
+  productName: "Le Creuset Canada",
+  rating: "Canadian buying guide",
   headline: "Before you go: choose the material before you choose the color.",
   description:
     "Le Creuset spans enameled cast iron, stoneware, stainless steel, non-stick, and enamel-on-steel. The best first piece depends on how you actually cook.",
@@ -49,23 +50,30 @@ const popupConfig: ProductConversionPopupConfig = {
     "Choose stoneware for baking and serving, not stovetop use",
     "Compare size, weight, care, warranty, and current colors before ordering",
   ],
-  ctaLabel: "Explore Le Creuset",
+  ctaLabel: "Shop Le Creuset Canada",
   ctaHref: affiliateLink,
-  storageKey: "product-popup:le-creuset",
+  storageKey: "product-popup:le-creuset-ca",
   banner: {
-    eyebrow: "Le Creuset buying guide",
+    eyebrow: "Le Creuset Canada buying guide",
     headline: "Pick the right material, shape, and size first",
     description: "Then compare current colors, availability, and offers.",
   },
 };
 
 export const metadata: Metadata = {
-  title: "Le Creuset Review 2026: Is the Cookware Worth It? | BrandDragon",
+  title: "Le Creuset Canada Review: Cookware Buying Guide | BrandDragon",
   description:
-    "A practical Le Creuset review comparing enameled cast iron, Dutch ovens, braisers, stoneware, stainless steel, non-stick cookware, sizes, care, and value.",
-  alternates: { canonical: withBasePath("/review/le-creuset") },
+    "A Canadian Le Creuset buying guide comparing cast iron, Dutch ovens, braisers, stoneware, sizes, care, and local checkout details.",
+  alternates: {
+    canonical: withBasePath(leCreusetMarkets.ca.path),
+    languages: {
+      "en-CA": withBasePath(leCreusetMarkets.ca.path),
+      "de-DE": withBasePath(leCreusetMarkets.de.path),
+    },
+  },
   openGraph: {
-    title: "Le Creuset Review: Buy the Right Piece, Not Just the Prettiest Color",
+    title: "Le Creuset Canada: Buy the Right Piece, Not Just the Prettiest Colour",
+    locale: "en_CA",
     description:
       "See which Le Creuset material and shape fits your cooking, plus the trade-offs to check before buying.",
     images: [withBasePath("/le-creuset-hero.jpg")],
@@ -177,7 +185,7 @@ const faqs = [
   },
 ];
 
-function ShopButton({ label = "Shop Le Creuset", className }: { label?: string; className?: string }) {
+function ShopButton({ label = "Shop Le Creuset Canada", className }: { label?: string; className?: string }) {
   return (
     <Button size="lg" className={className} asChild>
       <a href={affiliateLink} rel="sponsored">
@@ -191,7 +199,7 @@ function ShopButton({ label = "Shop Le Creuset", className }: { label?: string; 
 export default function LeCreusetReviewPage() {
   return (
     <>
-      <main className="bg-[#f5f0e7] pb-20 text-[#1e2926] lg:pb-0">
+      <main lang="en-CA" className="bg-[#f5f0e7] pb-20 text-[#1e2926] lg:pb-0">
         <section className="relative overflow-hidden bg-[#1b2b27] text-white">
           <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
             <Image src={withBasePath("/le-creuset-hero.jpg")} alt="Flame Le Creuset Dutch oven in a bright home kitchen" fill priority sizes="58vw" className="object-cover" />
@@ -203,10 +211,10 @@ export default function LeCreusetReviewPage() {
             </Link>
             <div className="flex max-w-xl flex-col justify-center gap-5 py-6 sm:min-h-[640px] sm:gap-6 sm:py-10 lg:min-h-[670px] lg:max-w-[470px] lg:py-16 xl:max-w-[490px]">
               <div className="flex flex-wrap gap-2">
-                <Badge className="border-[#ff7952]/45 bg-[#ff5a2d]/20 text-[#ffd9cd] hover:bg-[#ff5a2d]/20">Le Creuset review</Badge>
+                <Badge className="border-[#ff7952]/45 bg-[#ff5a2d]/20 text-[#ffd9cd] hover:bg-[#ff5a2d]/20">Le Creuset Canada review</Badge>
                 <Badge className="border-[#efd660]/45 bg-[#efd660]/15 text-[#fff0a4] hover:bg-[#efd660]/15">Best for buy-it-once cookware</Badge>
               </div>
-              <h1 className="text-4xl font-bold leading-[1.04] sm:text-5xl lg:text-[60px]">Le Creuset: buy the right piece, not just the prettiest color.</h1>
+              <h1 className="text-4xl font-bold leading-[1.04] sm:text-5xl lg:text-[60px]">Le Creuset Canada: choose your everyday workhorse.</h1>
               <p className="max-w-lg text-base leading-7 text-white/75 sm:text-lg sm:leading-8">The famous Dutch oven earns attention for heat retention, durable enamel, and table-ready color. The smarter decision is choosing the material, shape, and size that match your real cooking.</p>
               <div className="relative aspect-[5/3] overflow-hidden rounded-lg lg:hidden">
                 <Image src={withBasePath("/le-creuset-hero.jpg")} alt="Orange Le Creuset Dutch oven ready for meal preparation" fill priority sizes="100vw" className="object-cover" />
@@ -229,6 +237,17 @@ export default function LeCreusetReviewPage() {
                 <Icon className="size-7 shrink-0 text-[#e44f28]" /><div><p className="text-2xl font-bold">{value}</p><p className="text-sm text-[#69736f]">{label}</p></div>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="border-b border-[#d8cfc2] bg-white py-8">
+          <div className="mx-auto grid max-w-6xl gap-5 px-4 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <h2 className="text-xl font-bold">Shopping in Canada</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-[#626d68]">Purchase buttons open Le Creuset Canada through our affiliate link. Compare capacities in litres, confirm the Canadian-dollar checkout total, and check taxes, delivery to your postal code, returns, and the warranty for the exact item. This is an independent buying guide, not a hands-on product test.</p>
+              <p className="mt-3 text-sm leading-6 text-[#626d68]">Sources checked December 7, 2026: <a href={leCreusetMarkets.ca.store} className="underline underline-offset-4">Canadian catalogue</a> and <a href="https://www.lecreuset.ca/en_CA/care-and-use.html" className="underline underline-offset-4">Care &amp; Use</a>. Promotions and availability can change.</p>
+            </div>
+            <Link href={leCreusetMarkets.de.path} hrefLang="de-DE" className="font-semibold text-[#9f321b] underline underline-offset-4">Deutschland / Deutsch <ArrowRight className="inline size-4" /></Link>
           </div>
         </section>
 
@@ -334,7 +353,7 @@ export default function LeCreusetReviewPage() {
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 p-3 shadow-2xl backdrop-blur lg:hidden">
-        <div className="mx-auto flex max-w-lg items-center gap-3"><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">Le Creuset cookware</p><p className="truncate text-xs text-muted-foreground">4.7/5 - Material-first buying guide</p></div><ShopButton label="Shop now" className="h-11 shrink-0 bg-[#e44f28] px-5 font-bold text-white hover:bg-[#c9401c]" /></div>
+        <div className="mx-auto flex max-w-lg items-center gap-3"><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">Le Creuset Canada</p><p className="truncate text-xs text-muted-foreground">Canadian store - Check sizes and terms</p></div><ShopButton label="Shop Canada" className="h-11 shrink-0 bg-[#e44f28] px-5 font-bold text-white hover:bg-[#c9401c]" /></div>
       </div>
 
       <ProductConversionPopup config={popupConfig} />

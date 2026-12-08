@@ -1,6 +1,7 @@
 import { nanoid } from 'nanoid';
 import { StaticImageData } from 'next/image';
 import { withBasePath } from '@/lib/site';
+import { leCreusetMarkets } from '@/data/leCreusetMarkets';
 // Real Product Images
 import patagoniaImg from '@/assets/products/patagonia.jpg';
 import nikeImg from '@/assets/products/nike.webp';
@@ -195,7 +196,7 @@ export const reviews: Review[] = [
     mainCategory: 'Market',
     subCategory: 'Cookware',
     rating: 4.7,
-    affiliateLink: 'https://www.linkhaitao.com/index.php?mod=lhdeal&track=0ff1BxKKZRQd_aBBd1sinqcY5oUlDSj56nRPFKyp0I_aTXU8LQAy5EWutW4EiJdGJdlkbGGUQN5ZMn7WzpqqIxRjx4z335ArdnfWjcpA_c_c&new=http%3A%2F%2Fwww.lecreuset.com',
+    affiliateLink: leCreusetMarkets.ca.affiliateLink,
     thumbnailUrl: withBasePath('/le-creuset-hero.jpg'),
     updatedAt: '2026-09-05',
     editorialVerdict: 'Le Creuset is strongest as a carefully chosen enameled cast-iron workhorse: excellent heat retention, durable color, and oven-to-table presentation at a premium price.',
