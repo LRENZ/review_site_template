@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Shirt, Sparkles, ArrowRight, ShoppingBag } from "lucide-react";
 import Image from "next/image";
+import { leCreusetMarkets } from "@/data/leCreusetMarkets";
+import { withBasePath } from "@/lib/site";
 
 // Feature Selection
 const mainFeature = reviews.find(r => r.slug === 'genspark') || reviews[0];
@@ -74,21 +76,42 @@ const featuredReviewCopy: Record<string, { strength: string; fit: string; cta: s
   "le-creuset": {
     strength: "Colorful enameled cast iron, stoneware, stainless steel, and kitchen pieces chosen around how you cook.",
     fit: "Best when you want one long-term cookware workhorse and will choose material and size before color.",
-    cta: "Read Le Creuset Review",
+    cta: "Read Canada Review",
   },
 };
 
 const featuredReviews = featuredReviewCards.map((card) => ({
   ...card,
   ...featuredReviewCopy[card.href.replace("/review/", "")],
-}));
+  ...(card.href === leCreusetMarkets.ca.path ? {
+    name: "Le Creuset Canada",
+    label: "Canada / English",
+    rating: "Buying guide",
+    strength: "Canadian cookware guide: compare Dutch ovens, braisers and stoneware by the meals you make.",
+    fit: "Check litre capacity, weight and the local Canadian store before buying.",
+  } : {}),
+})).concat([{
+  name: "Le Creuset Deutschland",
+  label: "Germany / Deutsch",
+  rating: "Kaufberatung",
+  strength: "German-language buying guide to cast-iron Bräter, stoneware and everyday cookware.",
+  fit: "Compare materials, shapes and sizes, then check the German store's current selection.",
+  href: leCreusetMarkets.de.path,
+  image: withBasePath("/le-creuset-colors.jpg"),
+  cta: "Read Germany Review",
+  featured: false,
+}]).sort((first, second) => {
+  const firstIsLeCreuset = first.href.startsWith("/review/le-creuset");
+  const secondIsLeCreuset = second.href.startsWith("/review/le-creuset");
+  return Number(secondIsLeCreuset) - Number(firstIsLeCreuset);
+});
 
 const recentReviews = reviews.slice(8, 16); 
 
 type FeaturedReviewCard = (typeof featuredReviews)[number];
 
 function FeaturedReviewCard({ review }: { review: FeaturedReviewCard }) {
-  const cardClassName = `group flex min-h-[280px] flex-col rounded-xl border p-5 transition-all ${
+  const cardClassName = `group flex min-w-0 min-h-[280px] flex-col rounded-lg border p-5 transition-all ${
     review.featured
       ? "border-lime-300/45 bg-lime-300/10 shadow-2xl shadow-lime-950/20 hover:-translate-y-1 hover:bg-lime-300/15"
       : "border-white/10 bg-white/5 hover:bg-white/10"
@@ -96,8 +119,8 @@ function FeaturedReviewCard({ review }: { review: FeaturedReviewCard }) {
 
   const content = (
     <>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.14em] text-blue-200">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs font-bold uppercase text-blue-200">
           {review.label}
         </span>
         <span className="text-xs font-bold text-white/58">{review.rating}</span>
@@ -107,7 +130,7 @@ function FeaturedReviewCard({ review }: { review: FeaturedReviewCard }) {
           src={review.image}
           alt={review.name}
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
         />
       </div>
@@ -118,7 +141,7 @@ function FeaturedReviewCard({ review }: { review: FeaturedReviewCard }) {
       <p className="mt-3 text-sm leading-6 text-white/50">{review.fit}</p>
       <div className="mt-auto pt-6">
         <div
-          className={`flex h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-bold ${
+          className={`flex min-h-10 items-center justify-center gap-2 rounded-md px-3 py-2 text-center text-sm font-bold ${
             review.featured
               ? "bg-lime-300 text-[#07111f] group-hover:bg-lime-200"
               : "border border-white/15 text-white/70"
@@ -149,7 +172,7 @@ export default function Home() {
               The Brand<span className="text-primary italic">Dragon.</span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground font-serif max-w-2xl mx-auto">
-              Real reviews for real life. We test the gear and tools that power the modern professional.
+              Practical reviews and buying guides for everyday decisions. Compare the benefits, trade-offs and details that matter before you buy.
             </p>
           </div>
 
@@ -271,9 +294,9 @@ export default function Home() {
                 <ShoppingBag className="w-5 h-5" />
                 <span className="font-bold uppercase tracking-wider">Featured Review Cards</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-white">High-Intent Reviews to Compare</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-white">Find Your Next Everyday Favourite</h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-white/68">
-                Start with the pages built for high purchase intent across AI, fashion, accessories, travel, and intimates.
+                Compare what fits your needs across cookware, AI, fashion, travel and more. Le Creuset guides are available separately for Germany and Canada.
               </p>
             </div>
             <Button variant="outline" className="hidden md:flex bg-lime-300 text-[#07111f] border-lime-300 hover:bg-lime-200 hover:text-[#07111f]" asChild>
@@ -284,7 +307,7 @@ export default function Home() {
             </Button>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredReviews.map((review) => (
               <FeaturedReviewCard key={review.name} review={review} />
             ))}

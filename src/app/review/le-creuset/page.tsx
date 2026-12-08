@@ -6,14 +6,12 @@ import {
   BadgeCheck,
   ChefHat,
   Check,
-  ChevronRight,
   CircleHelp,
   CookingPot,
   Flame,
   Gauge,
   HandPlatter,
   Layers3,
-  MoveRight,
   Palette,
   ShieldCheck,
   Sparkles,
@@ -34,6 +32,8 @@ import ProductConversionPopup, {
 } from "@/components/ProductConversionPopup";
 import { withBasePath } from "@/lib/site";
 import { leCreusetMarkets } from "@/data/leCreusetMarkets";
+import LeCreusetReviewHero from "@/components/LeCreusetReviewHero";
+import LeCreusetBuyingDecision from "@/components/LeCreusetBuyingDecision";
 
 const affiliateLink = leCreusetMarkets.ca.affiliateLink;
 
@@ -200,35 +200,8 @@ export default function LeCreusetReviewPage() {
   return (
     <>
       <main lang="en-CA" className="bg-[#f5f0e7] pb-20 text-[#1e2926] lg:pb-0">
-        <section className="relative overflow-hidden bg-[#1b2b27] text-white">
-          <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
-            <Image src={withBasePath("/le-creuset-hero.jpg")} alt="Flame Le Creuset Dutch oven in a bright home kitchen" fill priority sizes="58vw" className="object-cover" />
-          </div>
-          <div className="container relative mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-            <Link href="/category/market" className="inline-flex items-center gap-2 text-sm font-semibold text-white/65 transition-colors hover:text-white">
-              <ChevronRight />
-              BrandDragon Kitchen Review
-            </Link>
-            <div className="flex max-w-xl flex-col justify-center gap-5 py-6 sm:min-h-[640px] sm:gap-6 sm:py-10 lg:min-h-[670px] lg:max-w-[470px] lg:py-16 xl:max-w-[490px]">
-              <div className="flex flex-wrap gap-2">
-                <Badge className="border-[#ff7952]/45 bg-[#ff5a2d]/20 text-[#ffd9cd] hover:bg-[#ff5a2d]/20">Le Creuset Canada review</Badge>
-                <Badge className="border-[#efd660]/45 bg-[#efd660]/15 text-[#fff0a4] hover:bg-[#efd660]/15">Best for buy-it-once cookware</Badge>
-              </div>
-              <h1 className="text-4xl font-bold leading-[1.04] sm:text-5xl lg:text-[60px]">Le Creuset Canada: choose your everyday workhorse.</h1>
-              <p className="max-w-lg text-base leading-7 text-white/75 sm:text-lg sm:leading-8">The famous Dutch oven earns attention for heat retention, durable enamel, and table-ready color. The smarter decision is choosing the material, shape, and size that match your real cooking.</p>
-              <div className="relative aspect-[5/3] overflow-hidden rounded-lg lg:hidden">
-                <Image src={withBasePath("/le-creuset-hero.jpg")} alt="Orange Le Creuset Dutch oven ready for meal preparation" fill priority sizes="100vw" className="object-cover" />
-              </div>
-              <div className="hidden flex-col gap-3 sm:flex sm:flex-row">
-                <ShopButton className="h-14 bg-[#ff6537] px-7 font-bold text-white hover:bg-[#e74f24]" />
-                <Button size="lg" variant="outline" className="h-14 border-white/25 bg-transparent px-7 text-white hover:bg-white/10 hover:text-white" asChild>
-                  <a href="#materials">Compare materials <MoveRight data-icon="inline-end" /></a>
-                </Button>
-              </div>
-              <p className="hidden text-xs leading-5 text-white/55 sm:block">Check current sizes, colors, availability, shipping, returns, and warranty terms before ordering.</p>
-            </div>
-          </div>
-        </section>
+        <LeCreusetReviewHero market="ca" />
+        <LeCreusetBuyingDecision market="ca" />
 
         <section className="border-b border-[#d8cfc2] bg-white">
           <div className="container mx-auto grid max-w-6xl sm:grid-cols-3">

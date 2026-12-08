@@ -22,6 +22,8 @@ import ProductConversionPopup, {
 } from "@/components/ProductConversionPopup";
 import { leCreusetMarkets } from "@/data/leCreusetMarkets";
 import { withBasePath } from "@/lib/site";
+import LeCreusetReviewHero from "@/components/LeCreusetReviewHero";
+import LeCreusetBuyingDecision from "@/components/LeCreusetBuyingDecision";
 
 const market = leCreusetMarkets.de;
 const roundPotSource =
@@ -174,70 +176,8 @@ export default function LeCreusetGermanyPage() {
   return (
     <>
       <main lang="de-DE" className="bg-[#f5f0e7] pb-24 text-[#1e2926] lg:pb-0">
-        <section className="relative overflow-hidden bg-[#1b2b27] text-white">
-          <div className="absolute inset-y-0 right-0 hidden w-[56%] lg:block">
-            <Image
-              src={withBasePath("/le-creuset-hero.jpg")}
-              alt="Le Creuset Bräter in Ofenrot auf einem Küchentisch"
-              fill
-              priority
-              sizes="56vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-6 lg:px-8 lg:pb-14">
-            <nav
-              aria-label="Land und Sprache"
-              className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white/80"
-            >
-              <span>Deutschland / Deutsch</span>
-              <Link
-                href={leCreusetMarkets.ca.path}
-                hrefLang="en-CA"
-                className="underline underline-offset-4"
-              >
-                Canada / English
-              </Link>
-            </nav>
-            <div className="max-w-xl pt-12 lg:max-w-[42%] lg:py-16">
-              <p className="text-sm font-semibold text-[#ffd54f]">
-                BrandDragon Kaufberatung
-              </p>
-              <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl lg:text-[56px]">
-                Le Creuset: passend zu Ihrer Küche.
-              </h1>
-              <p className="mt-5 text-lg leading-8 text-white/80">
-                Ein Bräter fürs Sonntagsessen. Eine Form für den Auflauf. Finden
-                Sie das Material und die Größe, die zu Ihren Gerichten passen,
-                bevor Sie sich für eine Farbe entscheiden.
-              </p>
-              <div className="relative mt-6 aspect-[5/3] lg:hidden">
-                <Image
-                  src={withBasePath("/le-creuset-hero.jpg")}
-                  alt="Orangefarbener Le Creuset Bräter in einer hellen Küche"
-                  fill
-                  priority
-                  sizes="100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="mt-7 flex flex-wrap items-center gap-5">
-                <ShopButton />
-                <a
-                  href="#vergleich"
-                  className="inline-flex items-center gap-2 font-semibold underline underline-offset-4"
-                >
-                  Materialien vergleichen
-                  <ArrowRight className="size-4" />
-                </a>
-              </div>
-              <p className="mt-5 text-xs leading-5 text-white/65">
-                Unabhängige Kaufberatung mit Affiliate-Links. Bestellung und
-                Bezahlung erfolgen beim Händler. Kein eigener Praxistest.
-              </p>
-            </div>
-          </div>
-        </section>
+        <LeCreusetReviewHero market="de" />
+        <LeCreusetBuyingDecision market="de" />
 
         <section className="border-b border-[#d8cfc2] bg-white">
           <div className="mx-auto grid max-w-6xl gap-6 px-5 py-7 sm:grid-cols-3">
