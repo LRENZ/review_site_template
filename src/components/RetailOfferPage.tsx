@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -35,6 +35,7 @@ export type RetailOfferPageConfig = {
   headline: string;
   description: string;
   affiliateLink: string;
+  referrerPolicy?: ComponentProps<"a">["referrerPolicy"];
   ctaLabel: string;
   heroImage: string;
   heroAlt: string;
@@ -70,7 +71,7 @@ export type RetailOfferPageConfig = {
 function OfferCta({ config, label, className }: { config: RetailOfferPageConfig; label?: string; className?: string }) {
   return (
     <Button size="lg" className={className} style={{ backgroundColor: config.accent }} asChild>
-      <a href={config.affiliateLink} rel="sponsored">
+      <a href={config.affiliateLink} rel="sponsored" referrerPolicy={config.referrerPolicy}>
         {label ?? config.ctaLabel}
         <ArrowRight data-icon="inline-end" />
       </a>
@@ -173,7 +174,7 @@ export default function RetailOfferPage({ config, children }: { config: RetailOf
         </section>
 
         <section className="py-16 text-white md:py-20" style={{ backgroundColor: config.accent }}>
-          <div className="container mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[1fr_auto] md:items-center"><div className="max-w-3xl"><div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-white/75"><Sparkles className="size-5" />Final check</div><h2 className="text-4xl font-bold leading-tight md:text-6xl">{config.finalTitle}</h2><p className="mt-5 text-lg leading-8 text-white/80">{config.finalBody}</p></div><Button size="lg" className="h-14 rounded-md bg-white px-8 text-base font-bold hover:bg-white/90" style={{ color: config.accentDark }} asChild><a href={config.affiliateLink} rel="sponsored">{config.ctaLabel}<ArrowRight data-icon="inline-end" /></a></Button></div>
+          <div className="container mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[1fr_auto] md:items-center"><div className="max-w-3xl"><div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-white/75"><Sparkles className="size-5" />Final check</div><h2 className="text-4xl font-bold leading-tight md:text-6xl">{config.finalTitle}</h2><p className="mt-5 text-lg leading-8 text-white/80">{config.finalBody}</p></div><Button size="lg" className="h-14 rounded-md bg-white px-8 text-base font-bold hover:bg-white/90" style={{ color: config.accentDark }} asChild><a href={config.affiliateLink} rel="sponsored" referrerPolicy={config.referrerPolicy}>{config.ctaLabel}<ArrowRight data-icon="inline-end" /></a></Button></div>
         </section>
       </main>
 

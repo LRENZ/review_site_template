@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ComponentProps } from "react";
 import { Check, ExternalLink, Sparkles, Star, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,7 @@ export type ProductConversionPopupConfig = {
   bullets: string[];
   ctaLabel: string;
   ctaHref: string;
+  referrerPolicy?: ComponentProps<"a">["referrerPolicy"];
   disclosure?: string;
   storageKey: string;
   banner: ProductPopupBannerConfig;
@@ -178,7 +179,7 @@ export default function ProductConversionPopup({
 
             <DialogFooter className="gap-3 sm:flex-col sm:items-stretch">
               <Button size="lg" className="h-12 rounded-full font-bold" asChild>
-                <a href={config.ctaHref} rel="sponsored">
+                <a href={config.ctaHref} rel="sponsored" referrerPolicy={config.referrerPolicy}>
                   {config.ctaLabel}
                   <ExternalLink data-icon="inline-end" />
                 </a>
@@ -216,7 +217,7 @@ export default function ProductConversionPopup({
               </div>
             </div>
             <Button className="h-11 rounded-full px-5 font-bold" asChild>
-              <a href={config.ctaHref} rel="sponsored">
+              <a href={config.ctaHref} rel="sponsored" referrerPolicy={config.referrerPolicy}>
                 {config.ctaLabel}
                 <ExternalLink data-icon="inline-end" />
               </a>
