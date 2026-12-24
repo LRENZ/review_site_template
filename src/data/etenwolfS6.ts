@@ -1,6 +1,6 @@
 import type { RetailOfferPageConfig } from "@/components/RetailOfferPage";
 
-export const etenwolfAffiliateLink = "https://lvnta.com/lv_DXGhg1McpTmQHAN6YQ";
+export const etenwolfAffiliateLink = "https://pboost.me/T6jCZ9764";
 export const etenwolfAsin = "B0CGLTPKBZ";
 export const etenwolfProductSource =
   "https://etenwolf.com/products/vortex-s6-tire-inflator-portable-air-compressor";

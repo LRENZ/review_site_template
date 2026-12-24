@@ -54,7 +54,7 @@ export default function EtenwolfOfferPage() {
               <p className="mt-2">
                 Target product: <strong>VORTEX S6, 19,200 mAh</strong>. Amazon
                 US ASIN: <strong>{etenwolfAsin}</strong>. Purchase buttons use
-                the saved Levanta affiliate link. We may earn a commission from
+                the verified PartnerBoost affiliate link. We may earn a commission from
                 qualifying purchases. This is not Amazon or ETENWOLF's own
                 website.
               </p>
