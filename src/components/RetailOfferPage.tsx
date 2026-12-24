@@ -28,6 +28,7 @@ type Faq = { question: string; answer: string };
 
 export type RetailOfferPageConfig = {
   brand: string;
+  retailerName?: string;
   brandLogo?: string;
   region?: string;
   category: string;
@@ -104,7 +105,7 @@ export default function RetailOfferPage({ config, children }: { config: RetailOf
                     Compare the options <MoveRight className="size-5" />
                   </a>
                 </div>
-                <p className="text-xs font-semibold uppercase tracking-[.16em] opacity-55">Independent shopping guide · Opens the official {config.brand} store</p>
+                <p className="text-xs font-semibold uppercase tracking-[.16em] opacity-55">Independent shopping guide · Opens {config.retailerName ?? `the official ${config.brand} store`}</p>
               </div>
               <div className="relative mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-white/15 bg-white shadow-2xl">
                 <div className="relative aspect-[4/3] lg:aspect-[5/4]">

@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/offer/davids-bridal",
     "/offer/sheetmusicplus",
     "/offer/levis-uk",
+    "/offer/etenwolf-vortex-s6",
     "/review/le-creuset-de",
     ...activeCpsOffers.map((offer) => "/offer/" + offer.slug),
   ].map((route) => ({
